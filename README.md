@@ -17,8 +17,20 @@ The pipeline is built as a 4-node sequence in n8n:
 4. **Respond to Webhook Node:** Returns the final classified data directly back to the client that called the webhook.
 
 **Data Transformation Flow:**
-```text
-Incoming Email -> Webhook -> HTTP (Ollama) -> Code (Parse JSON) -> Respond to Webhook
+```mermaid
+flowchart LR
+    Client([Client / Ticket]) -->|POST Request| Webhook[Webhook Node]
+    
+    subgraph n8n [n8n Workflow]
+        Webhook -->|Email Text| HTTP[HTTP Request Node]
+        HTTP -->|POST /api/generate| Code[Code Node]
+        Code -->|Parse JSON String| Respond[Respond to Webhook Node]
+    end
+    
+    HTTP -.->|Local API| Ollama[(Ollama\nqwen2.5-coder:3b)]
+    Ollama -.->|Raw Text String| HTTP
+    
+    Respond -->|Classified JSON Payload| Client
 ```
 
 ---
