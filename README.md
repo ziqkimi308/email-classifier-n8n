@@ -1,4 +1,4 @@
-# 📧 Project 08: Email & Ticket Triage Classifier
+# 📧 Email & Ticket Triage Classifier
 
 ## 📖 Overview
 Handling support emails manually is tedious. This workflow receives an incoming support ticket via a webhook, passes it to a locally hosted LLM (Ollama) for classification, and automatically drafts an empathetic response. 
